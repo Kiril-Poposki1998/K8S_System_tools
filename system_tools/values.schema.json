@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "global": {
+      "description": "Global values are values that can be accessed from any chart or subchart by exactly the same name.",
+      "required": [],
+      "title": "global",
+      "type": "object"
+    },
+    "sources": {
+      "items": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "default": "",
+                "title": "name of repository",
+                "type": "string"
+              },
+              "source": {
+                "default": "",
+                "title": "source of repository",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "source"
+            ]
+          }
+        ]
+      },
+      "type":"array"
+    },
+    "tools": {
+      "items": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "default": "",
+                "title": "name",
+                "type": "string"
+              },
+              "reg": {
+                "default": "",
+                "title": "helm registry",
+                "type": "string"
+              },
+              "version": {
+                "default": "",
+                "title": "version",
+                "type": "string"
+              },
+              "namespace": {
+                "default": "fluxcd",
+                "title": "k8s_namespace",
+                "type": "string"
+              },
+              "source_interval": {
+                "default": "5m",
+                "title": "chart interval",
+                "type": "string"
+              },
+              "helm": {
+                "type": "object",
+                "anyOf": [
+                  {
+                    "additionalProperties": true,
+                    "interval": {
+                      "title": "Query inteval",
+                      "type": "string"
+                    },
+                    "timeout": {
+                      "title": "timeout",
+                      "type": "string"
+                    }
+                  }
+                ],
+                "required": [
+                  "interval",
+                  "timeout"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "reg",
+              "version",
+              "namespace"
+            ],
+            "type": "object"
+          }
+        ],
+        "required": []
+      },
+      "title": "tools",
+      "type": "array"
+    }
+  },
+  "required": [
+    "tools"
+  ],
+  "type": "object"
+}

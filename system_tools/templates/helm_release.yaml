@@ -1,0 +1,24 @@
+{{- range .Values.tools }}
+--- 
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: {{ .name }}
+  namespace: flux-system
+spec:
+  interval: {{ default "15m" (.helm).interval }}
+  timeout: {{ default "5m" (.helm).timeout }}
+  targetNamespace: {{ .namespace }}
+  storageNamespace: {{ .namespace }}
+  install:
+    createNamespace: true
+  chart:
+    spec:
+      chart: {{ .name }}
+      interval: {{ default "5m" (.source_interval) }}
+      version: {{ .version | quote }}
+      sourceRef:
+        kind: HelmRepository
+        name: {{ .reg }}
+        namespace: flux-system
+{{- end -}}

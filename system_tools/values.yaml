@@ -1,0 +1,19 @@
+sources:
+  - name: kyverno-repo
+    source: https://kyverno.github.io/kyverno/
+  - name: traefik-repo
+    source: https://traefik.github.io/charts
+
+tools:
+  - name: kyverno
+    reg: kyverno-repo
+    version: "3.10.0"
+    namespace: kyverno
+  - name: traefik
+    namespace: traefik
+    reg: traefik-repo
+    version: "43.3.1"
+    source_interval: 15m
+    helm:
+      interval: 5m
+      timeout: 3m
