@@ -5,6 +5,8 @@ sources:
     source: https://traefik.github.io/charts
   - name: cert-manager-repo
     source: https://charts.jetstack.io/
+  - name: istio-repo
+    source: https://blob.istio.io/istio-release/charts
 
 tools:
   - name: cert-manager
@@ -22,3 +24,11 @@ tools:
     helm:
       interval: 1m
       timeout: 3m
+  - name: base
+    reg: istio-repo
+    namespace: istio-system
+    version: 1.32.2
+  - name: istiod
+    reg: istio-repo
+    namespace: istio-system
+    version: 1.32.2

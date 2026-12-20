@@ -3,7 +3,7 @@ deployment:
 
 podDisruptionBudget:
   enabled: true
-  minUnavailable: 1
+  minAvailable: 1
 
 autoscaling:
   enabled: true
