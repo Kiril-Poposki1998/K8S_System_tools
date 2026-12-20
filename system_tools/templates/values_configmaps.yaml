@@ -1,0 +1,11 @@
+{{- range .Values.tools }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .name }}-values-cm
+  namespace: flux-system
+data:
+  {{ .name }}: |
+{{ $.Files.Get (printf "values/%s.yaml" .name) | default "{}" | trimSuffix "\n" | indent 4 }}
+{{- end }}

@@ -3,17 +3,22 @@ sources:
     source: https://kyverno.github.io/kyverno/
   - name: traefik-repo
     source: https://traefik.github.io/charts
+  - name: cert-manager-repo
+    source: https://charts.jetstack.io/
 
 tools:
-  - name: kyverno
-    reg: kyverno-repo
-    version: "3.10.0"
-    namespace: kyverno
+  - name: cert-manager
+    reg: cert-manager-repo
+    namespace: cert-manager
+    version: v1.22.0
+    helm:
+      interval: 1m
+      timeout: 5m
   - name: traefik
     namespace: traefik
     reg: traefik-repo
     version: "43.3.1"
     source_interval: 15m
     helm:
-      interval: 5m
+      interval: 1m
       timeout: 3m

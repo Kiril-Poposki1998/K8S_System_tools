@@ -21,4 +21,8 @@ spec:
         kind: HelmRepository
         name: {{ .reg }}
         namespace: flux-system
+  valuesFrom:
+    - kind: ConfigMap
+      name: {{ .name }}-values-cm
+      valuesKey: {{ .name }}
 {{- end -}}

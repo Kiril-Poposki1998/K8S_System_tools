@@ -1,0 +1,12 @@
+deployment:
+  replicas: 2
+
+podDisruptionBudget:
+  enabled: true
+  minUnavailable: 1
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  
