@@ -70,13 +70,15 @@
                 "anyOf": [
                   {
                     "additionalProperties": true,
-                    "interval": {
-                      "title": "Query inteval",
-                      "type": "string"
-                    },
-                    "timeout": {
-                      "title": "timeout",
-                      "type": "string"
+                    "properties": {
+                      "interval": {
+                        "title": "Query inteval",
+                        "type": "string"
+                      },
+                      "timeout": {
+                        "title": "timeout",
+                        "type": "string"
+                      }
                     }
                   }
                 ],
