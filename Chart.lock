@@ -1,0 +1,6 @@
+dependencies:
+- name: flux2
+  repository: https://fluxcd-community.github.io/helm-charts
+  version: 2.20.0
+digest: sha256:3c80d077e668275943c5654d533ea98a7f3151b50ed67539b6681a7f391d0eaa
+generated: "2026-12-22T11:01:35.699508329+01:00"
